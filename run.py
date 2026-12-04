@@ -12,8 +12,9 @@ HOST, PORT = "127.0.0.1", 8000
 def main() -> None:
     missing = [pkg for mod, pkg in (("fastapi", "fastapi"), ("uvicorn", "uvicorn"), ("fpdf", "fpdf2"), ("networkx", "networkx"))
                if importlib.util.find_spec(mod) is None]
-    if missing:
-        sys.exit(f"Missing packages: {', '.join(missing)}\nInstall them with:  {sys.executable} -m pip install -r requirements.txt")
+    if missing:  # one-command clean start: install requirements on first run
+        print(f"Installing missing packages ({', '.join(missing)}) from requirements.txt ...", flush=True)
+        subprocess.check_call([sys.executable, "-m", "pip", "install", "-r", str(ROOT / "requirements.txt")])
 
     data = ROOT / "data"
     if any(not (data / f).exists() for f in ("world.json", "registry_records.json", "answer_key.json")):
