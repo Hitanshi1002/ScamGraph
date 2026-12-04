@@ -29,7 +29,7 @@ python run.py                     # http://127.0.0.1:8000
 
 One command from a clean start: `run.py` installs `requirements.txt` (fastapi, uvicorn, fpdf2, networkx) if anything is missing and regenerates `data/` only if files are missing.
 
-The graph explorer opens in a **simple view**: the seed in the centre, one bubble per indicator type, and weak clues in a row marked "not followed". Click a bubble to list what is inside it. Switch to **Full graph** to see every indicator and link. To rebuild the world explicitly, run `python scripts/generate_world.py`. Generation is deterministic (seed 20250101), so the output is byte-identical on every run.
+The graph explorer shows a simple view: the seed in the centre, one bubble per indicator type, and weak clues in a row marked "not followed". Click a bubble to list what is inside it and pivot from any item. To rebuild the world explicitly, run `python scripts/generate_world.py`. Generation is deterministic (seed 20250101), so the output is byte-identical on every run.
 
 ## Verify
 

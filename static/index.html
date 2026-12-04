@@ -58,9 +58,6 @@ pre{white-space:pre-wrap;font-size:12px;background:#f6f8fa;padding:10px;border-r
 .empty{color:var(--muted);padding:20px;text-align:center}
 .err{color:var(--red)}
 #detail{min-height:58px}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.seg button{border:0;background:#fff;color:var(--muted);padding:6px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
-.seg button.active{background:var(--teal);color:#fff}
 .members{max-height:220px;overflow:auto;margin-top:6px}
 .members div{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0;border-bottom:1px solid var(--line)}
 footer{max-width:1320px;margin:0 auto;padding:0 24px 30px;font-size:12px;color:var(--muted)}
@@ -91,12 +88,7 @@ footer{max-width:1320px;margin:0 auto;padding:0 24px 30px;font-size:12px;color:v
         </div>
         <div class="chips" id="seedChips"></div>
         <div id="pivotSummary" class="muted small"></div>
-        <div class="row" style="justify-content:space-between;margin:8px 0 6px">
-          <div class="seg" role="group" aria-label="Graph view">
-            <button class="active" data-mode="simple">Simple view</button><button data-mode="full">Full graph</button>
-          </div>
-          <span class="small muted" id="viewHint">Grouped by indicator type. Click a bubble to see what is inside.</span>
-        </div>
+        <p class="small muted" style="margin:8px 0 6px">Grouped by indicator type. Click a bubble to see what is inside.</p>
         <div id="cy"></div>
         <div class="legend" id="legend"></div>
       </div>
@@ -252,27 +244,17 @@ document.addEventListener("click", ev => {
   const cc = ev.target.closest("[data-case-campaign]"); if (cc) { $("#caseCampaign").value = cc.dataset.caseCampaign; $("#caseSeed").value = ""; showTab("case"); buildCase(); }
 });
 
-let lastPivot = null, viewMode = "simple";
+let lastPivot = null;
 const TYPE_NAMES = {domain: "domains", ip: "IP addresses", upi_id: "UPI IDs", cert_fingerprint: "TLS certificates", analytics_id: "analytics IDs",
   phishing_kit_hash: "phishing kits", phone: "phone numbers", telegram_channel: "Telegram channels", registrar: "registrars"};
 const plain = s => String(s || "").replace(/_/g, " ");
 
-document.querySelectorAll(".seg button").forEach(b => b.onclick = () => {
-  viewMode = b.dataset.mode;
-  document.querySelectorAll(".seg button").forEach(x => x.classList.toggle("active", x === b));
-  $("#viewHint").textContent = viewMode === "simple" ? "Grouped by indicator type. Click a bubble to see what is inside."
-    : "Every indicator and link. Click a node or link; double-click a node to pivot.";
-  drawGraph();
-});
-
 function drawGraph() {
   const d = lastPivot; if (!d) return;
   cy.elements().remove();
-  cy.add(viewMode === "simple" ? simpleElements(d) : fullElements(d));
-  cy.layout(viewMode === "simple"
-    ? {name: "preset", animate: false, fit: true, padding: 30}
-    : {name: "cose", animate: false, nodeRepulsion: 9000, idealEdgeLength: 60, randomize: false, padding: 20}).run();
-  const s = cy.getElementById(viewMode === "simple" ? "seed" : d.seed); if (s.nonempty()) showNode(s.data());
+  cy.add(simpleElements(d));
+  cy.layout({name: "preset", animate: false, fit: true, padding: 30}).run();
+  showNode(cy.getElementById("seed").data());
 }
 
 // One bubble per indicator type and one per weak clue type, all around the seed.
@@ -310,17 +292,6 @@ function simpleElements(d) {
   return els;
 }
 
-function fullElements(d) {
-  const els = d.nodes.map(n => ({data: {...n, id: n.id, label: short(n.value), pc: n.path_confidence, size: 10 + 16 * n.path_confidence, seed: n.id === d.seed}}));
-  d.edges.forEach(e => els.push({data: {id: e.id, source: e.source, target: e.target, signal: e.signal, strength: e.strength, confidence: e.confidence,
-    reason: e.reason, citation: e.evidence.citation, source_ref: e.evidence.source_ref, observed: e.evidence.observed}}));
-  d.pruned.forEach((p, i) => {
-    els.push({data: {...p.node, id: "ghost-" + p.node.id, label: short(p.node.value) + (p.links > 1 ? ` ×${p.links}` : ""), size: 14, ghost: true, reason: p.reason}});
-    p.from.slice(0, 6).forEach((f, j) => els.push({data: {id: `w${i}-${j}`, source: f, target: "ghost-" + p.node.id, weak: true, signal: p.signal,
-      confidence: p.confidence, reason: p.reason, citation: p.edge_ids[j] ? "world.json#" + p.edge_ids[j] : ""}}));
-  });
-  return els;
-}
 
 async function pivot(seed) {
   seed = (seed ?? $("#seed").value).trim(); if (!seed) return;
