@@ -1,0 +1,207 @@
+{
+ "source": "Synthetic registry extract. No live lookup. Absent entities (e.g. 'Bharat Guaranteed Returns Limited') are intentionally not listed.",
+ "records": [
+  {
+   "record_id": "REG-001",
+   "name": "Dharma Securities Limited",
+   "status": "Active",
+   "registry": "MCA (synthetic)",
+   "cin": "SYN-CIN-MH-2009-0001",
+   "gstin": "SYN-GST-MH-0001",
+   "state": "MH",
+   "incorporated": "2009-07-14",
+   "activity": "Stock broking",
+   "regulator": "SEBI",
+   "regulator_registration": "SYN-SEBI-INZ-000417",
+   "official_domains": [
+    "dharmasecurities.example"
+   ],
+   "notes": "Genuine SEBI-registered broker."
+  },
+  {
+   "record_id": "REG-002",
+   "name": "Dharma Securities Limited",
+   "status": "Active",
+   "registry": "MCA (synthetic)",
+   "cin": "SYN-CIN-TN-2016-0002",
+   "gstin": "SYN-GST-TN-0002",
+   "state": "TN",
+   "incorporated": "2016-02-02",
+   "activity": "Printing of security labels",
+   "regulator": null,
+   "regulator_registration": null,
+   "official_domains": [
+    "dharma-print.example"
+   ],
+   "notes": "Unrelated legitimate company with the exact same name; not a market intermediary."
+  },
+  {
+   "record_id": "REG-003",
+   "name": "Sahyog Bank Limited",
+   "status": "Active",
+   "registry": "MCA (synthetic)",
+   "cin": "SYN-CIN-KA-1998-0003",
+   "gstin": "SYN-GST-KA-0003",
+   "state": "KA",
+   "incorporated": "1998-11-30",
+   "activity": "Scheduled commercial bank",
+   "regulator": "RBI",
+   "regulator_registration": "SYN-RBI-BANK-0112",
+   "official_domains": [
+    "sahyogbank.example"
+   ],
+   "notes": "Genuine bank; its name is used by the fake KYC / PAN update campaign."
+  },
+  {
+   "record_id": "REG-004",
+   "name": "Sahyadri Textiles Private Limited",
+   "status": "Strike Off",
+   "registry": "MCA (synthetic)",
+   "cin": "SYN-CIN-GJ-2004-0004",
+   "gstin": null,
+   "state": "GJ",
+   "incorporated": "2004-05-21",
+   "activity": "Textile manufacturing",
+   "regulator": null,
+   "regulator_registration": null,
+   "official_domains": [],
+   "notes": "Struck off the register; not permitted to trade."
+  },
+  {
+   "record_id": "REG-005",
+   "name": "Narmada Payments Limited",
+   "status": "Active",
+   "registry": "MCA (synthetic)",
+   "cin": "SYN-CIN-MH-2017-0005",
+   "gstin": "SYN-GST-MH-0005",
+   "state": "MH",
+   "incorporated": "2017-03-09",
+   "activity": "Payment aggregator",
+   "regulator": "RBI",
+   "regulator_registration": "SYN-RBI-PA-0031",
+   "official_domains": [
+    "narmadapay.example"
+   ],
+   "notes": ""
+  },
+  {
+   "record_id": "REG-006",
+   "name": "Blue Banyan Foods Private Limited",
+   "status": "Active",
+   "registry": "MCA (synthetic)",
+   "cin": "SYN-CIN-DL-2015-0006",
+   "gstin": "SYN-GST-DL-0006",
+   "state": "DL",
+   "incorporated": "2015-08-19",
+   "activity": "Packaged foods",
+   "regulator": null,
+   "regulator_registration": null,
+   "official_domains": [
+    "bluebanyan.example"
+   ],
+   "notes": ""
+  },
+  {
+   "record_id": "REG-007",
+   "name": "Kaveri Solar Systems Limited",
+   "status": "Active",
+   "registry": "MCA (synthetic)",
+   "cin": "SYN-CIN-TN-2012-0007",
+   "gstin": "SYN-GST-TN-0007",
+   "state": "TN",
+   "incorporated": "2012-01-27",
+   "activity": "Solar installation",
+   "regulator": null,
+   "regulator_registration": null,
+   "official_domains": [
+    "kaverisolar.example"
+   ],
+   "notes": ""
+  },
+  {
+   "record_id": "REG-008",
+   "name": "Indus Learning Services Private Limited",
+   "status": "Active",
+   "registry": "MCA (synthetic)",
+   "cin": "SYN-CIN-UP-2019-0008",
+   "gstin": "SYN-GST-UP-0008",
+   "state": "UP",
+   "incorporated": "2019-06-03",
+   "activity": "Education services",
+   "regulator": null,
+   "regulator_registration": null,
+   "official_domains": [
+    "induslearning.example"
+   ],
+   "notes": ""
+  },
+  {
+   "record_id": "REG-009",
+   "name": "Pioneer Micro Credit Private Limited",
+   "status": "Active",
+   "registry": "MCA (synthetic)",
+   "cin": "SYN-CIN-WB-2011-0009",
+   "gstin": "SYN-GST-WB-0009",
+   "state": "WB",
+   "incorporated": "2011-10-10",
+   "activity": "Microfinance (NBFC)",
+   "regulator": "RBI",
+   "regulator_registration": "SYN-RBI-NBFC-0458",
+   "official_domains": [
+    "pioneermicro.example"
+   ],
+   "notes": ""
+  },
+  {
+   "record_id": "REG-010",
+   "name": "Eastern Parcel Network Limited",
+   "status": "Active",
+   "registry": "MCA (synthetic)",
+   "cin": "SYN-CIN-OD-2013-0010",
+   "gstin": "SYN-GST-OD-0010",
+   "state": "OD",
+   "incorporated": "2013-04-22",
+   "activity": "Courier and logistics",
+   "regulator": null,
+   "regulator_registration": null,
+   "official_domains": [
+    "easternparcel.example"
+   ],
+   "notes": "Courier brand; generic courier-fee scam pages do not cite its domain."
+  },
+  {
+   "record_id": "REG-011",
+   "name": "Marigold Healthcare Private Limited",
+   "status": "Active",
+   "registry": "MCA (synthetic)",
+   "cin": "SYN-CIN-RJ-2018-0011",
+   "gstin": "SYN-GST-RJ-0011",
+   "state": "RJ",
+   "incorporated": "2018-12-12",
+   "activity": "Clinics",
+   "regulator": null,
+   "regulator_registration": null,
+   "official_domains": [
+    "marigoldhealth.example"
+   ],
+   "notes": ""
+  },
+  {
+   "record_id": "REG-012",
+   "name": "Konark Wealth Advisors Private Limited",
+   "status": "Active",
+   "registry": "MCA (synthetic)",
+   "cin": "SYN-CIN-OD-2020-0012",
+   "gstin": "SYN-GST-OD-0012",
+   "state": "OD",
+   "incorporated": "2020-09-01",
+   "activity": "Investment advisory",
+   "regulator": "SEBI",
+   "regulator_registration": "SYN-SEBI-INA-000902",
+   "official_domains": [
+    "konarkwealth.example"
+   ],
+   "notes": ""
+  }
+ ]
+}

@@ -1,0 +1,4 @@
+fastapi>=0.110,<1
+uvicorn[standard]>=0.27,<1
+fpdf2>=2.7,<3
+networkx>=3.2,<4
